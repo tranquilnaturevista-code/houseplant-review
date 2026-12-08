@@ -60,6 +60,10 @@ def gate_problems(text):
         problems.append("entry must not start or end with whitespace")
     if any(ord(ch) < 0x20 or ord(ch) == 0x7F for ch in text):
         problems.append("entry must be one line with no control characters")
+    if "\ufffd" in text:
+        # A replacement character means the line was mangled by a
+        # bad decode somewhere; never ship that to the grader.
+        problems.append("entry contains a Unicode replacement character")
     return problems
 
 
